@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>A Secret Birthday Gift</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+<div id="toast" role="status"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<!-- PASSWORD PAGE -->
+<section id="lock" class="page active">
+  <div class="card lock-card">
+
+    <img class="sgif" src="assets/gifs/shinchan1.gif" alt="" onerror="this.remove()">
+
+    <h1 class="script">A Secret Gift 🎁</h1>
+
+    <p>Enter the 4-digit passcode</p>
+
+    <div class="dots" id="dots">
+      <i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="keypad" id="keypad"></div>
+
+  </div>
+</section>
+
+<!-- WRONG PASSWORD -->
+<div id="wrong" class="overlay" hidden>
+  <div class="card">
+
+    <img class="sgif big" src="assets/gifs/wrong.gif" alt="" onerror="this.remove()">
+
+    <h2 class="script">Oops! Wrong password 🙈</h2>
+
+    <p>Please enter the correct password.</p>
+
+    <button class="btn red" id="wrongOk">Try again</button>
+
+  </div>
+</div>
+
+<!-- FIRST VIDEO -->
+<section id="v1" class="page">
+  <div class="card">
+
+    <h2 class="script">Something for you… 💌</h2>
+
+    <div class="vwrap">
+      <video id="vid1" src="assets/video/video1.mp4" controls playsinline preload="metadata"></video>
+      <div class="vmissing">
+        Add your first video at <code>assets/video/video1.mp4</code>
+      </div>
+    </div>
+
+    <img class="sgif" src="assets/gifs/shinchan2.gif" alt="" onerror="this.remove()">
+
+    <button class="btn blue" data-next="v2">Next ➜</button>
+
+  </div>
+</section>
+
+<!-- SECOND VIDEO -->
+<section id="v2" class="page">
+  <div class="card">
+
+    <h2 class="script">And one more… 🎬</h2>
+
+    <div class="vwrap">
+      <video id="vid2" src="assets/video/video2.mp4" controls playsinline preload="metadata"></video>
+      <div class="vmissing">
+        Add your second video at <code>assets/video/video2.mp4</code>
+      </div>
+    </div>
+
+    <img class="sgif" src="assets/gifs/shinchan3.gif" alt="" onerror="this.remove()">
+
+    <button class="btn blue" data-next="wait">Next ➜</button>
+
+  </div>
+</section>
+
+<!-- BALLOON PAGE -->
+<section id="wait" class="page">
+  <div class="card wide">
+
+    <img class="sgif" src="assets/gifs/shinchan4.gif" alt="" onerror="this.remove()">
+
+    <h2 class="script" id="waitTitle">Countdown to the big day 🎂</h2>
+
+    <div class="timer" id="timer">
+      <div><b id="td">0</b><span>days</span></div>
+      <div><b id="th">0</b><span>hrs</span></div>
+      <div><b id="tm">0</b><span>min</span></div>
+      <div><b id="ts">0</b><span>sec</span></div>
+    </div>
+
+    <p id="waitMsg">
+      The balloons unlock at 12:00 AM on December 6 ✨
+    </p>
+
+  </div>
+</section>
+
+<div id="sky" aria-hidden="false"></div>
+
+<!-- BIRTHDAY CAKE PAGE -->
+<section id="cake" class="page">
+
+  <div class="card wide">
+
+    <h2 class="script">Make a wish & blow the candles 🕯️</h2>
+
+    <div class="cakewrap" id="cakewrap">
+
+      <svg viewBox="0 0 300 260" class="cakesvg" aria-label="Birthday cake">
+
+        <ellipse cx="150" cy="240" rx="130" ry="14" fill="#000" opacity=".4"/>
+
+        <rect x="40" y="150" width="220" height="86" rx="14" fill="#e11d48"/>
+
+        <path d="M40 170 q15 22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 v-20 h-180z" fill="#ffd1dc"/>
+
+        <rect x="70" y="100" width="160" height="62" rx="12" fill="#2563eb"/>
+
+        <path d="M70 120 q13 18 26 0 t26 0 t26 0 t26 0 t26 0 v-20 h-130z" fill="#bfdbfe"/>
+
+        <g id="candles"></g>
+
+        <circle cx="75" cy="205" r="6" fill="#fff"/>
+        <circle cx="150" cy="212" r="6" fill="#fff"/>
+        <circle cx="225" cy="205" r="6" fill="#fff"/>
+
+      </svg>
+
+      <div class="smoke" id="smoke"></div>
+
+    </div>
+
+    <p id="blowMsg">Blow into your mic — or just tap the button 💨</p>
+
+    <button class="btn red" id="blowBtn">💨 Blow the candles</button>
+
+  </div>
+
+  <!-- BIRTHDAY REVEAL -->
+  <div id="reveal" class="reveal" hidden>
+
+    <h1 class="script big-title">
+      Happy Birthday <span id="nm"></span>! 🎉
+    </h1>
+
+    <!-- MEMORIES -->
+    <h2 class="script center">Memories 📸</h2>
+
+    <div class="polaroids" id="polaroids"></div>
+
+    <!-- MEMORY VIDEO -->
+    <h2 class="script center">One more video 💖</h2>
+
+    <div class="card wide">
+
+      <div class="vwrap">
+
+        <video id="vid4" src="assets/video/memory-video.mp4" controls playsinline preload="metadata"></video>
+
+        <div class="vmissing">
+          Add your video at <code>assets/video/memory-video.mp4</code>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FULL MESSAGE SCROLL -->
+    <h2 class="script center">A wish for you 💌</h2>
+
+    <div class="scroll-area">
+
+      <button type="button" class="hint" id="scrollToggle" aria-controls="scrollPaper" aria-expanded="false">Open My Letter 💌</button>
+
+      <div class="scroll" id="scroll">
+        <span class="rod"></span>
+        <div class="paper" id="scrollPaper">
+          <div class="inner">
+            <div class="msg" id="msg"></div>
+            <div class="scroll-footer">❤️ Made with Love ❤️</div>
+          </div>
+        </div>
+        <span class="rod"></span>
+      </div>
+
+    </div>
+
+    <img class="sgif" src="assets/gifs/shinchan5.gif" alt="" onerror="this.remove()">
+
+    <p class="center small">Made with love 💙🌹</p>
+
+  </div>
+
+</section>
+
+<script src="app.js"></script>
+
+
+
+</body>
+</html>
