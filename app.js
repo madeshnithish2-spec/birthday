@@ -1,14 +1,13 @@
-
 /* ===== EDIT ME ===== */
 const CONFIG = {
   name: "Rulerr",
   password: "2004",
 
   photos: [
-    { src: "assets/photos/photo1.jpeg", cap: "Our first photo ❤️" },
-    { src: "assets/photos/photo2.jpeg", cap: "Best day ever 🥰" },
-    { src: "assets/photos/photo3.jpeg", cap: "Beautiful memories 🫂" },
-    { src: "assets/photos/photo4.jpeg", cap: "Forever special 💗" }
+    { src: "./assets/photos/photo1.jpeg", cap: "Our first photo ❤️" },
+    { src: "./assets/photos/photo2.jpeg", cap: "Best day ever 🥰" },
+    { src: "./assets/photos/photo3.jpeg", cap: "Beautiful memories 🫂" },
+    { src: "./assets/photos/photo4.jpeg", cap: "Forever special 💗" }
   ],
 
   message: `🎂❤️ Happy Birthday, My Chella Ruler! 🥹🫂
